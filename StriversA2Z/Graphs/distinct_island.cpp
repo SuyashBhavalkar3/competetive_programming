@@ -20,7 +20,7 @@ void dfs(vector<vector<int>>& grid, string& path,
         path.push_back('L');
         dfs(grid, path, r, c-1, n, m);
         path.push_back('l');
-    }
+    } 
 
     if(c+1 < m && grid[r][c+1] == 1) {
         path.push_back('R');
