@@ -11,18 +11,6 @@ using namespace std;
 int Minium_Path_Effort(vector<vector<int>>& heights){
     int n = heights.size();
     int m = heights[0].size();
-    cout<<"n and m are : "<<n <<" , "<<m<<endl;
-    if(n==1 && m==1){
-        return 0;
-    }
-    if(n==1){
-        int maxV = -1;
-        for(int num = 1 ; num < heights[0].size(); num++){
-            maxV = max(maxV, abs(heights[0][num] - heights[0][num-1]));
-            cout<<"MaxV is : "<<maxV<<endl;
-        }
-        return maxV;
-    }
     set<pair<int, pair<int, int>>> setST;
     setST.insert({0, {0, 0}});
     vector<vector<int>> minEfforts(n, vector<int>(m, INT_MAX));
@@ -45,10 +33,11 @@ int Minium_Path_Effort(vector<vector<int>>& heights){
             int newRow = row + nRow[i];
             int newCol = col + nCol[i];
             if(newRow >=0 && newRow < n && newCol >=0 && newCol < m){
-                if(abs(heights[newRow][newCol] - heights[row][col])<minEfforts[newRow][newCol]){
-                    minEfforts[newRow][newCol] = abs(heights[newRow][newCol] - heights[row][col]);
+                int newEffort = max(abs(heights[newRow][newCol] - heights[row][col]), effort);
+                if(newEffort < minEfforts[newRow][newCol]){
+                    minEfforts[newRow][newCol] = newEffort;
                     cout<<"minEfforts[newRow][newCol] is : "<<minEfforts[newRow][newCol]<<endl;
-                    setST.insert({abs(heights[newRow][newCol] - heights[row][col]), {newRow, newCol}});
+                    setST.insert({newEffort, {newRow, newCol}});
                 }
             }
         }
