@@ -1,7 +1,6 @@
-#include <algorithm>
 #include <climits>
 #include <iostream>
-#include <set>
+#include <queue>
 #include <utility>
 #include <vector>
 
@@ -16,33 +15,34 @@ vector<vector<pair<int, int>>> Build_Adjacency(int n, vector<vector<int>>& fligh
 }
 
 int Find_Cheapest_Price(vector<vector<pair<int, int>>>& flights, int src, int dst, int k){
-    if(src == dst) return 0;
-    set<pair<int, pair<int, int>>> setST;
-    setST.insert({0, {0, src}});
-    int minCost = INT_MAX;
-    while(!setST.empty()){
-        auto poppedPair = *setST.begin();
-        setST.erase(poppedPair);
-        int stops = poppedPair.first;
-        if(stops > k){
-            break;
+    int n = flights.size();
+    vector<int> dist(n, INT_MAX);
+    queue<pair<int, pair<int, int>>> que;
+    que.push({0, {src, 0}});
+    dist[src] = 0;
+    while(!que.empty()){
+        auto pairPopped = que.front();
+        int stops = pairPopped.first;
+        int node = pairPopped.second.first;
+        int cost = pairPopped.second.second;
+        que.pop();
+        if(stops>k){
+            continue;
         }
-        int cost = poppedPair.second.first;
-        int node = poppedPair.second.second;
-        for(auto neighCostNode : flights[node]){
-            int neighNode = neighCostNode.first;
-            int costNeeded = neighCostNode.second;
-            if(neighNode == dst){
-                minCost = min(minCost, cost + costNeeded);
-                continue;
+        for(auto it : flights[node]){
+            int neighNode = it.first;
+            int neighNodeCost = it.second;
+            int newCost = cost + neighNodeCost;
+            if(newCost < dist[neighNode]){
+                dist[neighNode] = newCost;
+                que.push({stops+1, {neighNode, newCost}});
             }
-            setST.insert({stops+1, {cost + costNeeded, neighNode}});
         }
     }
-    if(minCost!=INT_MAX){
-        return minCost;
+    if(dist[dst]==INT_MAX){
+        return -1;
     }
-    return -1;
+    return dist[dst];
 }
 
 int main(){
