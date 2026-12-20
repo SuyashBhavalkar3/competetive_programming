@@ -6,7 +6,7 @@ LeetCode/CPP/*
 !Amazon OA/*.cpp
 !Amazon OA/*.h
 # Windows executables
-*.exe
+*.exe 
 
 # macOS / Linux compiled binaries (specific build directories)
 bin/
